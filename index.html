@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bruce</title>
+<meta name="theme-color" content="#0f1115">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#0f1115;--fg:#e8eaed;--mut:#9aa0a6;--card:#181b22;--acc:#4ade80;--on:#04210f;--bad:#f87171;--warn:#fbbf24;color-scheme:dark light}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7f9;--fg:#15181d;--mut:#5f6368;--card:#fff;--acc:#15803d;--on:#fff;--bad:#b91c1c;--warn:#a16207}}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:16px;max-width:560px;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif}
+h1{margin:0;font-size:28px}h1 small{font-size:15px;color:var(--mut);font-weight:400;margin-left:6px}
+h2{margin:24px 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--card);border-radius:12px;padding:8px 14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.row span:first-child{color:var(--mut)}
+.btn,button{display:block;width:100%;min-height:48px;margin:8px 0;padding:12px;border:0;border-radius:12px;background:var(--acc);color:var(--on);font:600 16px system-ui,sans-serif;text-align:center}
+.sec{background:transparent;border:1px solid var(--mut);color:var(--fg)}
+#msg{min-height:1.4em;margin-top:8px;white-space:pre-wrap}.ok{color:var(--acc)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+pre{margin:0;padding:6px 0;white-space:pre-wrap;color:var(--mut);font:14px/1.4 system-ui,sans-serif}
+.mut{color:var(--mut)}label.row{align-items:center}
+</style>
+</head>
+<body>
+<h1>Bruce <small id="ver"></small></h1>
+<p class="mut">Foundation build (S0): checks install, offline mode and data export and import.</p>
+
+<h2>Status</h2>
+<div class="card">
+  <div class="row"><span>Mode</span><span id="mode"></span></div>
+  <div class="row"><span>Network</span><span id="net"></span></div>
+  <div class="row"><span>Offline files</span><span id="offline">checking…</span></div>
+  <div class="row"><span>Storage</span><span id="store">checking…</span></div>
+</div>
+<button id="install" hidden>Install on home screen</button>
+<button id="refresh" class="sec">Force refresh</button>
+
+<h2>Data test</h2>
+<div class="card">
+  <pre id="counts">…</pre>
+  <div class="row"><span>Last export</span><span id="last">never</span></div>
+</div>
+<button id="sample">1 · Load sample data</button>
+<button id="export">2 · Export JSON</button>
+<label class="btn">3 · Import JSON<input id="file" type="file" accept=".json,application/json" hidden></label>
+<button id="test" class="sec">Round-trip test</button>
+<label class="row"><span class="mut"><input type="checkbox" id="priv"> Include private log in export</span></label>
+<div id="msg" role="status"></div>
+
+<script src="version.js"></script>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

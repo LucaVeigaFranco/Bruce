@@ -1,0 +1,41 @@
+{
+"format": "bruce-export",
+"schemaVersion": 1,
+"about": "Field spec grammar: 'T' = optional, 'T!' = required. T is string|number|int|bool|date (local YYYY-MM-DD)|iso (UTC datetime)|any|enum:a|b|c|ref:<store>. [x] = list of x. {..} = nested record. Unknown fields are kept, never rejected, so old apps can read newer files' extras.",
+"conventions": {
+  "storage": "IndexedDB database 'bruce', version = schemaVersion. One object store per key under 'stores' (keyPath id), plus an internal 'meta' store that is never exported.",
+  "ids": "string ids (crypto.randomUUID()); the athlete record has id 'me'",
+  "units": "stored metric only (kg, m, s, cm, ms, bpm); imperial is display-only",
+  "time": "dates are local YYYY-MM-DD; timestamps are ISO-8601 UTC",
+  "deletes": "soft delete (deletedAt) so history, PRs and references stay valid",
+  "private": "stores with private:true leave exports unless the user opts in (includesPrivate); an import without them leaves them untouched",
+  "safety": "athlete.hrMax changes only with user confirmation; learned values never move safety thresholds",
+  "prs": "a PR must point to a standardised test (prs.testId), so unstandardised entries cannot reach the PR board",
+  "extending": "metrics and exercises are data (free-string metric keys, custom exercises): new ones need no rebuild"
+},
+"migration": {
+  "version": "schemaVersion is one integer for the data shape. Export files carry it; the app refuses a newer file.",
+  "additive": "New optional field, new enum value or new store: bump schemaVersion only. Readers default missing fields; IndexedDB creates new stores on upgrade.",
+  "breaking": "Rename, retype, split or remove a field: add MIGRATIONS[n] in core.js, a pure function turning a whole export document from n-1 into n, plus a unit test with a golden file.",
+  "flow": "Startup: if meta.schemaVersion is lower than the code, export everything, run the chain, import back in one transaction. Import of an older file runs the same chain. Imports are validated first and written in one transaction (all or nothing).",
+  "never": "Never drop user data in a migration; move it to an 'extra' field instead.",
+  "history": ["1: initial schema (S0)"]
+},
+"common": { "id": "string!", "createdAt": "iso!", "updatedAt": "iso!", "deletedAt": "iso" },
+"stores": {
+"athlete": { "singleton": true, "fields": { "name": "string", "birthDate": "date", "sex": "enum:f|m|x", "heightCm": "number", "units": "enum:metric|imperial", "hrMax": { "value": "number!", "source": "enum:measured|tanaka|manual!", "date": "date", "confirmedAt": "iso" }, "hrRest": "number", "screening": "enum:clear|see-clinician|restricted", "clearance": { "vigorous": "bool", "breathHold": "bool", "date": "date" }, "adultConfirmed": "bool", "privateWeeklyTarget": "int", "notes": "string" } },
+"constraints": { "fields": { "bodyPart": "string!", "side": "enum:left|right|both|na", "status": "enum:active|recovering|historic!", "restrictions": ["string"], "flags": ["string"], "returnCriteria": "string", "notes": "string" } },
+"equipmentProfiles": { "fields": { "name": "string!", "kind": "enum:home|gym|travel|bodyweight|outdoors|custom", "items": [{ "type": "string!", "qty": "int", "kg": ["number"], "notes": "string" }], "activeFrom": "date", "activeTo": "date", "isDefault": "bool" } },
+"exercises": { "fields": { "name": "string!", "kind": "enum:strength|jump|sprint|aerobic|mobility|isometric|skill|breath|work|test!", "pattern": "string", "ledgers": [{ "id": "enum:elastic-speed|muscle-mechanical|connective|glycolytic|aerobic-central|mind-life!", "token": "string" }], "equipment": { "all": ["string"], "any": ["string"] }, "ladder": { "name": "string!", "rung": "int!" }, "injuryFlags": ["string"], "slots": [{ "slot": "string!", "fidelity": "number!" }], "track": ["enum:load|reps|rir|time|distance|work|hr|rpe|contact|height|split"], "workUnit": "string", "media": "string", "custom": "bool", "archived": "bool", "notes": "string" } },
+"sessions": { "indexes": ["date"], "fields": { "date": "date!", "startedAt": "iso", "endedAt": "iso", "kind": "enum:strength|aerobic|elastic|sprint|mobility|work|test|mixed", "profileId": "ref:equipmentProfiles", "templateId": "ref:planTemplates", "readinessId": "ref:readiness", "rpe": "number", "notes": "string" } },
+"sets": { "indexes": ["sessionId", "exerciseId"], "fields": { "sessionId": "ref:sessions!", "exerciseId": "ref:exercises!", "order": "int!", "type": "enum:warmup|work|drop|amrap|test", "loadKg": "number", "reps": "int", "rir": "number", "timeS": "number", "distanceM": "number", "workQty": "number", "rpe": "number", "contactMs": "number", "heightCm": "number", "splitS": "number", "clockRule": "enum:timed|gated|manual", "pain": "number", "notes": "string" } },
+"measurements": { "indexes": ["date", "metric"], "fields": { "date": "date!", "metric": "string!", "value": "number!", "unit": "string!", "side": "enum:left|right|both", "source": "enum:manual|strap|wrist|video|import", "conditions": "any", "notes": "string" } },
+"tests": { "indexes": ["date", "metric"], "fields": { "date": "date!", "metric": "string!", "protocol": "string!", "value": "number!", "unit": "string!", "standardised": "bool!", "conditions": "any", "side": "enum:left|right|both", "sessionId": "ref:sessions", "notes": "string" } },
+"prs": { "indexes": ["metric"], "fields": { "metric": "string!", "value": "number!", "unit": "string!", "date": "date!", "testId": "ref:tests!", "previous": "number" } },
+"readiness": { "indexes": ["date"], "fields": { "date": "date!", "cmjAvgCm": "number", "cmjTrials": ["number"], "restingHr": "number", "hrv": "number", "bpSys": "number", "bpDia": "number", "standingDizzy": "bool", "sleepH": "number", "wellness": { "sleep": "int", "fatigue": "int", "soreness": "int", "stress": "int", "mood": "int", "drive": "int" }, "pain": [{ "site": "string!", "side": "enum:left|right|both", "score": "number!" }], "morningStiffMin": "number", "lights": "enum:green|yellow|red", "notes": "string" } },
+"hrSessions": { "indexes": ["date", "sessionId"], "fields": { "date": "date!", "protocol": "enum:session|resting|standing|max|breath!", "sessionId": "ref:sessions", "source": "enum:strap|wrist|import!", "device": "string", "avgHr": "number", "maxHr": "number", "artifacts": "int", "samples": [["number"]], "notes": "string" } },
+"goals": { "indexes": ["status"], "fields": { "title": "string!", "kind": "enum:flexibility|strength|endurance|body|work|habit", "metric": "string!", "direction": "enum:up|down", "baseline": "number", "target": "number!", "unit": "string", "status": "enum:active|achieved|maintenance|dropped!", "achievedDates": ["date"], "retestDays": "int", "slipPct": "number", "notes": "string" } },
+"planTemplates": { "fields": { "name": "string!", "kind": "enum:season|phase|wave|session!", "parentId": "ref:planTemplates", "weeks": { "min": "int", "max": "int" }, "exit": [{ "label": "string!", "metric": "string", "op": "enum:>=|<=|within", "value": "number", "unit": "string" }], "slots": [{ "id": "string!", "slot": "string!", "ledgers": ["string"], "sets": "int", "reps": "string", "rir": "number", "spacingH": "number", "stopRule": "string" }], "params": "any", "evidence": { "tag": "enum:strong|moderate|weak|practice", "source": "string" }, "builtin": "bool" } },
+"privateLog": { "private": true, "indexes": ["date"], "fields": { "date": "date!", "kind": "enum:smoking|alcohol!", "count": "number!", "notes": "string" } }
+}
+}

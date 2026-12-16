@@ -1,0 +1,57 @@
+{
+ "format": "bruce-export",
+ "schemaVersion": 1,
+ "appVersion": "sample",
+ "exportedAt": "2026-12-13T08:00:00.000Z",
+ "includesPrivate": true,
+ "data": {
+  "athlete": [
+   {"id":"me","name":"Sample Athlete","units":"metric","screening":"clear","hrMax":{"value":179,"source":"tanaka"},"clearance":{"vigorous":true,"breathHold":false},"adultConfirmed":true,"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "constraints": [
+   {"id":"con-ankle-l","bodyPart":"ankle","side":"left","status":"recovering","restrictions":["no-impact"],"flags":["ankle-impact"],"returnCriteria":"20 single-leg heel raises, pain 2/10 or lower","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "equipmentProfiles": [
+   {"id":"eq-home","name":"Home standard","kind":"home","isDefault":true,"items":[{"type":"pull-up ledge"},{"type":"bands","qty":3},{"type":"plates","kg":[5,10,20]}],"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "exercises": [
+   {"id":"ex-bss","name":"Bulgarian split squat","kind":"strength","pattern":"single-leg knee-dominant","ledgers":[{"id":"muscle-mechanical","token":"hard set"}],"equipment":{"any":["plates","dumbbells"]},"ladder":{"name":"split squat","rung":2},"injuryFlags":["deep-knee-flexion"],"slots":[{"slot":"heavy single-leg knee-dominant","fidelity":1}],"track":["load","reps","rir"],"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"},
+   {"id":"ex-dig","name":"Digging","kind":"work","pattern":"work","ledgers":[{"id":"mind-life","token":"work hour"},{"id":"muscle-mechanical","token":"effort hour"}],"track":["time","rpe","work"],"workUnit":"m3","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"},
+   {"id":"ex-z2","name":"Zone 2 walk-jog","kind":"aerobic","ledgers":[{"id":"aerobic-central","token":"zone minute"}],"track":["time","distance","hr"],"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "sessions": [
+   {"id":"se-1","date":"2026-12-12","kind":"mixed","profileId":"eq-home","templateId":"pt-p1-wave","readinessId":"rd-1","rpe":6,"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "sets": [
+   {"id":"st-1","sessionId":"se-1","exerciseId":"ex-bss","order":1,"type":"work","loadKg":20,"reps":8,"rir":3,"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"},
+   {"id":"st-2","sessionId":"se-1","exerciseId":"ex-dig","order":2,"timeS":21600,"workQty":3,"rpe":6,"notes":"6-hour work day logged like a long hike","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"},
+   {"id":"st-3","sessionId":"se-1","exerciseId":"ex-z2","order":3,"timeS":1800,"distanceM":3000,"clockRule":"manual","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "measurements": [
+   {"id":"me-1","date":"2026-12-12","metric":"bodyweight","value":72,"unit":"kg","source":"manual","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "tests": [
+   {"id":"te-1","date":"2026-12-12","metric":"cmj","protocol":"cmj-3avg-hands-on-hips","value":31.2,"unit":"cm","standardised":true,"conditions":{"warmedUp":true},"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "prs": [
+   {"id":"pr-1","metric":"cmj","value":31.2,"unit":"cm","date":"2026-12-12","testId":"te-1","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "readiness": [
+   {"id":"rd-1","date":"2026-12-12","cmjAvgCm":31.2,"cmjTrials":[31,31.4,31.2],"restingHr":52,"sleepH":7,"wellness":{"sleep":4,"fatigue":3,"soreness":2,"stress":2,"mood":4,"drive":4},"pain":[{"site":"ankle","side":"left","score":2}],"lights":"green","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "hrSessions": [
+   {"id":"hr-1","date":"2026-12-12","protocol":"session","sessionId":"se-1","source":"strap","device":"chest belt","avgHr":128,"maxHr":151,"artifacts":0,"samples":[[0,92],[5,95,640],[10,99,610]],"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "goals": [
+   {"id":"go-1","title":"Front split to the floor","kind":"flexibility","metric":"front-split-gap","direction":"down","baseline":35,"target":0,"unit":"cm","status":"active","createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "planTemplates": [
+   {"id":"pt-p1","name":"Phase 1 · Re-entry","kind":"phase","parentId":"pt-s1","weeks":{"min":8,"max":12},"exit":[{"label":"60 min Zone 2, HR drift under 7%","metric":"z2-drift","op":"<=","value":7,"unit":"%"}],"evidence":{"tag":"practice"},"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"},
+   {"id":"pt-p1-wave","name":"Phase 1 wave","kind":"wave","parentId":"pt-p1","slots":[{"id":"sl-1","slot":"heavy single-leg knee-dominant","ledgers":["muscle-mechanical"],"sets":3,"reps":"8","rir":3,"spacingH":72}],"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"},
+   {"id":"pt-s1","name":"Season 1","kind":"season","builtin":true,"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ],
+  "privateLog": [
+   {"id":"pv-1","date":"2026-12-12","kind":"smoking","count":1,"createdAt":"2026-12-13T08:00:00.000Z","updatedAt":"2026-12-13T08:00:00.000Z"}
+  ]
+ }
+}
